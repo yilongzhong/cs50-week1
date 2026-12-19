@@ -1,7 +1,12 @@
 Homepage Specification
 
-1. index.html: Home page with welcome message and theme toggle.
-2. about.html: About Me page.
-3. projects.html: Projects list page.
-4. styles.css: Shared styling for all pages.
-5. script.js: Toggle dark theme.
+index.html: Home page with a Bootstrap navbar, welcome message, highlights list, and theme toggle button.
+about.html: About Me page with a Bootstrap navbar and skills list.
+projects.html: Projects page with a Bootstrap navbar and project cards.
+contact.html: Contact page with a Bootstrap navbar and a form.
+
+styles.css: Shared custom styling for layout, cards, buttons, and dark theme.
+
+script.js: JavaScript is used to toggle the dark/light theme when the button is clicked.
+
+Bootstrap is used for the responsive navigation bar, layout containers, cards, buttons, and form styling across all pages.
