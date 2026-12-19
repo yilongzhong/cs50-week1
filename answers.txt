@@ -1,0 +1,2 @@
+The average audio aura is moderate, with balanced energy, valence, and danceability.
+Averaging may not represent the listener well because it ignores play counts and outliers. Weighted averages by listening frequency could be better.
