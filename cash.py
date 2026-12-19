@@ -1,12 +1,13 @@
-while True:
-    try:
-        cents = int(input("Change owed: "))
-        if cents >= 0:
-            break
-    except ValueError:
-        pass
+from cs50 import get_float
 
+while True:
+    dollars = get_float("Change owed: ")
+    if dollars > 0:
+        break
+
+cents = round(dollars * 100)
 coins = 0
+
 for value in [25, 10, 5, 1]:
     coins += cents // value
     cents %= value
