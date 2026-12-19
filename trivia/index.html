@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Trivia!</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Part 1: Multiple Choice</h2>
+            <hr>
+            <h3>What is the approximate ratio of people to sheep in New Zealand?</h3>
+            <div id="choices">
+                <button>6 people per 1 sheep</button>
+                <button>3 people per 1 sheep</button>
+                <button>1 person per 1 sheep</button>
+                <button>1 person per 3 sheep</button>
+                <button>1 person per 6 sheep</button>
+            </div>
+            <p id="mc-feedback"></p>
+        </section>
+
+        <section>
+            <h2>Part 2: Free Response</h2>
+            <hr>
+            <h3>In which country is it illegal to own only one guinea pig, as a lone guinea pig might get lonely?</h3>
+            <input type="text" id="answer" placeholder="Your answer">
+            <button id="check">Check Answer</button>
+            <p id="fr-feedback"></p>
+        </section>
+    </main>
+
+    <script>
+        // Part 1: multiple choice
+        const buttons = document.querySelectorAll("#choices button");
+        const mcFeedback = document.querySelector("#mc-feedback");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                if (button.textContent.trim() === "1 person per 6 sheep") {
+                    button.style.backgroundColor = "green";
+                    mcFeedback.textContent = "Correct!";
+                } else {
+                    button.style.backgroundColor = "red";
+                    mcFeedback.textContent = "Incorrect";
+                }
+            });
+        });
+
+        // Part 2: free response
+        const checkButton = document.querySelector("#check");
+        const answerInput = document.querySelector("#answer");
+        const frFeedback = document.querySelector("#fr-feedback");
+
+        checkButton.addEventListener("click", () => {
+            if (answerInput.value.trim().toLowerCase() === "switzerland") {
+                answerInput.style.backgroundColor = "green";
+                frFeedback.textContent = "Correct!";
+            } else {
+                answerInput.style.backgroundColor = "red";
+                frFeedback.textContent = "Incorrect";
+            }
+        });
+    </script>
+</body>
+</html>
