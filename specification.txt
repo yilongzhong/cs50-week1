@@ -1,0 +1,7 @@
+Homepage Specification
+
+1. index.html: Home page with welcome message and theme toggle.
+2. about.html: About Me page.
+3. projects.html: Projects list page.
+4. styles.css: Shared styling for all pages.
+5. script.js: Toggle dark theme.
