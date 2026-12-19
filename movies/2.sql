@@ -1,1 +1,1 @@
-SELECT title FROM movies ORDER BY year LIMIT 5;
+SELECT birth FROM people WHERE name = 'Emma Stone';
