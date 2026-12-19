@@ -1,8 +1,5 @@
-SELECT title FROM movies
-WHERE id IN (
-    SELECT movie_id FROM stars
-    WHERE person_id IN (
-        SELECT id FROM people WHERE birth = 1970
-    )
-)
-ORDER BY title;
+SELECT DISTINCT people.name FROM people
+JOIN directors ON people.id = directors.person_id
+JOIN movies ON directors.movie_id = movies.id
+JOIN ratings ON movies.id = ratings.movie_id
+WHERE ratings.rating >= 9.0;
