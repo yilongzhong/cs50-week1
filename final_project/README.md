@@ -12,5 +12,9 @@ The interactive behavior of the application is implemented in JavaScript. When t
 
 This project demonstrates several important web development concepts, including DOM manipulation, event handling, form validation, dynamic rendering, and client-side data persistence. It also shows how HTML, CSS, and JavaScript work together to create an interactive user experience.
 
+The project also includes a simple, responsive design that works on both desktop and mobile devices. The layout uses flexbox and spacing to keep the interface organized, while colors and typography are chosen to make the page easy to read. The form includes validation so that empty tasks cannot be added, improving the overall user experience and data quality.
+
+In addition to basic task management, the application encourages good study habits by allowing users to mark tasks as completed and visually distinguish completed tasks from remaining ones. This helps users track their progress at a glance and stay motivated. Because all data is stored locally in the browser, users can use the application privately without creating an account or sharing personal information.
+
 ## How to Run
 Open `index.html` in any modern web browser. Enter a task in the input field and press Add. Click a task to mark it as done, or click Delete to remove it.
