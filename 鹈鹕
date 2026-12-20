@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>鹈鹕骑自行车</title>
+<style>
+html,body{height:100%;margin:0;background:#e0f7ff;display:grid;place-items:center;font-family:system-ui}
+.wrap{text-align:center}
+svg{width:min(90vw,800px);height:auto;display:block;margin:0 auto}
+.controls{margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:center}
+input[type="range"]{width:220px}
+button{padding:8px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;cursor:pointer}
+</style>
+
+<div class="wrap">
+  <svg viewBox="0 0 800 500" id="scene">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87CEFA"/><stop offset="1" stop-color="#e0f7ff"/></linearGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#sky)"/>
+    <path d="M0 470h800" stroke="#666" stroke-width="3"/>
+    <g id="ground">
+      <path d="M-200 470h1200" stroke="#999" stroke-width="2" stroke-dasharray="20 15"/>
+    </g>
+
+    <g id="bike">
+      <circle cx="280" cy="400" r="70" fill="#111" stroke="#333" stroke-width="3"/>
+      <circle cx="280" cy="400" r="5" fill="#888"/>
+      <circle cx="620" cy="400" r="70" fill="#111" stroke="#333" stroke-width="3"/>
+      <circle cx="620" cy="400" r="5" fill="#888"/>
+
+      <path d="M450 395 L350 330 L560 265 L585 330 L620 400 L450 395" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+      <path d="M350 330 L450 395 M560 265 L450 395" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+
+      <circle cx="450" cy="395" r="18" fill="#333"/>
+      <g id="crank">
+        <line x1="450" y1="395" x2="450" y2="355" stroke="#c00" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="450" cy="355" r="10" fill="#c00"/>
+        <line x1="450" y1="395" x2="450" y2="435" stroke="#c00" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="450" cy="435" r="10" fill="#c00"/>
+      </g>
+
+      <path d="M585 330 C555 315 535 240 600 222 C665 240 645 315 615 330" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="600" cy="222" r="12" fill="#444"/>
+      <ellipse cx="360" cy="265" rx="32" ry="10" fill="#333"/>
+    </g>
+
+    <g id="pelican">
+      <ellipse cx="450" cy="290" rx="75" ry="45" fill="#60a5fa"/>
+      <ellipse cx="515" cy="235" rx="38" ry="32" fill="#60a5fa"/>
+      <path d="M545 235 L610 228 L625 238 L610 248 L545 243 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+      <circle cx="535" cy="226" r="4" fill="#000"/>
+      <path d="M400 270 C340 240 310 260 300 222" fill="none" stroke="#60a5fa" stroke-width="18" stroke-linecap="round" id="wingL"/>
+      <path d="M500 270 C560 240 590 260 600 222" fill="none" stroke="#60a5fa" stroke-width="18" stroke-linecap="round" id="wingR"/>
+      <line id="legL" x1="420" y1="315" x2="450" y2="355" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+      <line id="legR" x1="420" y1="315" x2="450" y2="435" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <div class="controls">
+    <label>速度: <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+    <button id="toggle">暂停</button>
+  </div>
+</div>
+
+<script>
+const crank = document.getElementById('crank');
+const legL = document.getElementById('legL');
+const legR = document.getElementById('legR');
+const wingL = document.getElementById('wingL');
+const wingR = document.getElementById('wingR');
+const ground = document.getElementById('ground');
+const speed = document.getElementById('speed');
+const toggleBtn = document.getElementById('toggle');
+
+let t = 0, paused = false, animId;
+const cx = 450, cy = 395, pedalLen = 40, hip = {x:420, y:315};
+
+function loop(){
+  if(paused) return;
+  t += 0.04 * +speed.value;
+  crank.style.transform = `rotate(${t*180/Math.PI}deg)`;
+
+  const a1 = t, a2 = t + Math.PI;
+  const p1 = {x: cx + pedalLen*Math.sin(a1), y: cy - pedalLen*Math.cos(a1)};
+  const p2 = {x: cx + pedalLen*Math.sin(a2), y: cy - pedalLen*Math.cos(a2)};
+  legL.setAttribute('x2', p1.x); legL.setAttribute('y2', p1.y);
+  legR.setAttribute('x2', p2.x); legR.setAttribute('y2', p2.y);
+
+  const w = Math.sin(t*2) * 8;
+  wingL.setAttribute('d', `M400 270 C340 240 310 ${260+w} 300 222`);
+  wingR.setAttribute('d', `M500 270 C560 240 590 ${260-w} 600 222`);
+
+  ground.setAttribute('transform', `translate(${(t*120) % 40 - 20}, 0)`);
+  animId = requestAnimationFrame(loop);
+}
+
+toggleBtn.onclick = () => {
+  paused = !paused;
+  toggleBtn.textContent = paused ? '继续' : '暂停';
+  if(!paused) loop();
+};
+loop();
+</script>
